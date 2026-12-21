@@ -6,6 +6,13 @@ dist/
 wheels/
 *.egg-info
 
+# Ruff
+.ruff_cache/
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+
 # Virtual environments
 .venv
 
