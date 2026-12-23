@@ -1,10 +1,14 @@
-from tourist_assistant.llm.client import OpenAIClient
+from tourist_assistant.assistant.tourist_assistant import TouristAssistant
 
 
 def main() -> None:
-    client = OpenAIClient()
+    assistant = TouristAssistant()
 
-    response = client.ask("Hola")
+    response = assistant.chat("Me llamo Julio")
+
+    print(response)
+
+    response = assistant.chat("¿Cómo me llamo?")
 
     print(response)
 

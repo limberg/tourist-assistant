@@ -1,6 +1,7 @@
 from openai import OpenAI
 
 from tourist_assistant.config import settings
+from tourist_assistant.memory.conversation import Message
 
 
 class OpenAIClient:
@@ -19,6 +20,16 @@ class OpenAIClient:
         response = self._client.responses.create(
             model=settings.MODEL_NAME,
             input=prompt,
+        )
+
+        return response.output_text
+
+    def chat(self, history: list[Message]) -> str:
+        """Envia una conversacion completa"""
+
+        response = self._client.responses.create(
+            model=settings.MODEL_NAME,
+            input=history,
         )
 
         return response.output_text
