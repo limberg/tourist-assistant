@@ -27,3 +27,6 @@ data/*.pdf
 
 # Streamlit
 .streamlit/
+
+# RAG vector stores
+storage/faiss/
