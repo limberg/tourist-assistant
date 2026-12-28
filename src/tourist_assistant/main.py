@@ -5,6 +5,7 @@ from tourist_assistant.llm.client import OpenAIClient
 from tourist_assistant.memory.conversation import Conversation
 from tourist_assistant.rag.pipeline import RAGPipeline
 from tourist_assistant.rag.prompt_builder import RAGPromptBuilder
+from tourist_assistant.rag.query_rewriter import QueryRewriter
 
 
 def main() -> None:
@@ -24,12 +25,15 @@ def main() -> None:
 
     prompt_builder = RAGPromptBuilder()
 
+    question_rewriter = QueryRewriter(client)
+
     # 4. Crear TouristAssistant
     assistant = TouristAssistant(
         client=client,
         conversation=conversation,
         retriever=retriever,
         prompt_builder=prompt_builder,
+        query_rewriter=question_rewriter,
     )
 
     response = assistant.chat(
@@ -39,7 +43,7 @@ def main() -> None:
     print("\nRESPUESTA:")
     print(response)
 
-    response = assistant.chat("¿Qué playas hay en Costa Adeje?")
+    response = assistant.chat("Y qué playas hay por esa zona")
 
     print(response)
 

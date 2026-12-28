@@ -1,6 +1,7 @@
 from tourist_assistant.llm.client import OpenAIClient
 from tourist_assistant.memory.conversation import Conversation
 from tourist_assistant.rag.prompt_builder import RAGPromptBuilder
+from tourist_assistant.rag.query_rewriter import QueryRewriter
 from tourist_assistant.rag.retriever import Retriever
 
 
@@ -11,20 +12,32 @@ class TouristAssistant:
         conversation: Conversation,
         retriever: Retriever,
         prompt_builder: RAGPromptBuilder,
+        query_rewriter: QueryRewriter,
     ):
         self._client = client
         self._conversation = conversation
         self._retriever = retriever
         self._prompt_builder = prompt_builder
+        self._query_rewriter = query_rewriter
 
     def chat(self, message: str) -> str:
-        """Envia un mensaje y devuelve una respuesta."""
+        """Envía un mensaje y devuelve una respuesta."""
 
-        self._conversation.add_user_message(message)
+        history = self._conversation.get_history()
 
-        documents = self._retriever.retrieve(message)
+        if history:
+            standalone_question = self._query_rewriter.rewrite(
+                message,
+                history,
+            )
+        else:
+            standalone_question = message
+
+        documents = self._retriever.retrieve(standalone_question)
 
         rag_message = self._prompt_builder.build(documents)
+
+        self._conversation.add_user_message(message)
 
         history = self._conversation.get_history()
 
