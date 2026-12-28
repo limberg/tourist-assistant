@@ -33,6 +33,9 @@ class OpenAIClient:
         response = self._client.responses.create(
             model=settings.MODEL_NAME,
             input=prompt,
+            temperature=settings.TEMPERATURE,
+            top_p=settings.TOP_P,
+            max_output_tokens=settings.MAX_OUTPUT_TOKENS,
         )
 
         return response.output_text

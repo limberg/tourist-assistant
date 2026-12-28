@@ -14,5 +14,11 @@ class Settings:
 
     VECTOR_STORE_PATH: Path = Path("storage/faiss")
 
+    TEMPERATURE: float = 0.2
+
+    TOP_P: float = 0.9
+
+    MAX_OUTPUT_TOKENS: int = 500
+
 
 settings = Settings()

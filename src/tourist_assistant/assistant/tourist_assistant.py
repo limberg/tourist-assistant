@@ -33,18 +33,39 @@ class TouristAssistant:
         else:
             standalone_question = message
 
-        documents = self._retriever.retrieve(standalone_question)
-
-        rag_message = self._prompt_builder.build(documents)
-
         self._conversation.add_user_message(message)
 
         history = self._conversation.get_history()
 
-        history.insert(0, rag_message)
+        if not self._needs_weather_tool(message):
+            documents = self._retriever.retrieve(standalone_question)
+
+            rag_message = self._prompt_builder.build(documents)
+
+            history.insert(
+                0,
+                rag_message,
+            )
 
         response = self._client.chat(history)
 
         self._conversation.add_assistant_message(response)
 
         return response
+
+    def _needs_weather_tool(
+        self,
+        message: str,
+    ) -> bool:
+        """Comprueba si la pregunta requiere información meteorológica."""
+
+        keywords = [
+            "tiempo",
+            "clima",
+            "temperatura",
+            "meteorología",
+        ]
+
+        message_lower = message.lower()
+
+        return any(keyword in message_lower for keyword in keywords)

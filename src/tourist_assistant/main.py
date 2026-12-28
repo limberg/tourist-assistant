@@ -53,6 +53,11 @@ def main() -> None:
 
     print(response)
 
+    for i in range(15):
+        response = assistant.chat(f"Pregunta de prueba número {i}")
+
+        print(f"Pregunta {i}: {response}")
+
 
 if __name__ == "__main__":
     main()
