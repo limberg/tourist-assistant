@@ -1,0 +1,41 @@
+from langchain_core.documents import Document
+
+from tourist_assistant.memory.conversation import Message
+
+
+class RAGPromptBuilder:
+    """Construye mensajes RAG usando contexto recuperado."""
+
+    def build(
+        self,
+        documents: list[Document],
+    ) -> Message:
+        """
+        Construye un mensaje de sistema con el contexto recuperado.
+
+        Args:
+            documents:
+                Fragmentos relevantes obtenidos por el Retriever.
+
+        Returns:
+            Mensaje de sistema para enviar al LLM.
+        """
+
+        context = "\n\n".join(document.page_content for document in documents)
+
+        return {
+            "role": "system",
+            "content": (
+                "Eres un asistente turístico experto.\n\n"
+                "Debes seguir estas reglas estrictamente:\n"
+                "- Responde únicamente usando la información "
+                "del contexto proporcionado.\n"
+                "- No utilices conocimiento externo.\n"
+                "- No hagas inferencias ni recomendaciones que "
+                "no estén explícitamente en el contexto.\n"
+                "- Si la respuesta no aparece en el contexto, "
+                "responde: "
+                "'No tengo información suficiente en los documentos.'\n\n"
+                f"CONTEXTO:\n{context}"
+            ),
+        }

@@ -6,7 +6,7 @@ class Retriever:
     """Recupera documentos relevantes."""
 
     def __init__(
-        self, vector_store: FAISS, k: int = 3, search_type: str = "similarity"
+        self, vector_store: FAISS, k: int = 1, search_type: str = "similarity"
     ) -> None:
         """
         Inicializa el recuperador de documentos.

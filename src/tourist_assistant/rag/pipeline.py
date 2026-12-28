@@ -5,6 +5,7 @@ from tourist_assistant.config import settings
 from tourist_assistant.rag.chunker import Chunker
 from tourist_assistant.rag.embeddings import EmbeddingService
 from tourist_assistant.rag.loader import PDFLoader
+from tourist_assistant.rag.retriever import Retriever
 from tourist_assistant.rag.vector_store import VectorStore
 
 
@@ -62,3 +63,9 @@ class RAGPipeline:
         """Devuelve el VectorStore."""
 
         return self._vector_store
+
+    @property
+    def retriever(self) -> Retriever:
+        """Devuelve el retriever asociado al índice FAISS."""
+
+        return Retriever(self._vector_store.store)

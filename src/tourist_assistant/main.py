@@ -1,40 +1,47 @@
 from pathlib import Path
 
-from tourist_assistant.pipeline import PipelineStatus, RAGPipeline
-from tourist_assistant.retriever import Retriever
+from tourist_assistant.assistant.tourist_assistant import TouristAssistant
+from tourist_assistant.llm.client import OpenAIClient
+from tourist_assistant.memory.conversation import Conversation
+from tourist_assistant.rag.pipeline import RAGPipeline
+from tourist_assistant.rag.prompt_builder import RAGPromptBuilder
 
 
 def main() -> None:
-    pipeline = RAGPipeline(pdf_path=Path("data") / "TENERIFE.pdf")
 
-    status = pipeline.initialize()
+    # 1. Inicializamos el RAG
+    pipeline = RAGPipeline(pdf_path=Path("data/TENERIFE.pdf"))
 
-    if status == PipelineStatus.BUILT:
-        print("Nuevo índice FAISS creado.")
+    pipeline.initialize()
 
-    elif status == PipelineStatus.LOADED:
-        print("Índice FAISS cargado.")
+    # 2. Crear Retriever
+    retriever = pipeline.retriever
 
-    retriever = Retriever(pipeline.vector_store.store)
+    # 3. Crear servicios del asistente
+    client = OpenAIClient()
 
-    documents = retriever.retrieve(
-        "¿Dime como llegar a San Cristobal de la Laguna?"
+    conversation = Conversation()
+
+    prompt_builder = RAGPromptBuilder()
+
+    # 4. Crear TouristAssistant
+    assistant = TouristAssistant(
+        client=client,
+        conversation=conversation,
+        retriever=retriever,
+        prompt_builder=prompt_builder,
     )
 
-    for doc in documents:
-        print("----------------")
-        print(doc.page_content[:300])
-        print(doc.metadata)
+    response = assistant.chat(
+        "¿Qué zona de Tenerife concentra más hoteles de lujo?"
+    )
 
-    # results = pipeline.vector_store.store.similarity_search_with_score(
-    #     "¿Donde comer en El Sauzal?",
-    #     k=3,
-    # )
+    print("\nRESPUESTA:")
+    print(response)
 
-    # for doc, score in results:
-    #     print("SCORE:", score)
-    #     print(doc.page_content[:200])
-    #     print(doc.metadata)
+    response = assistant.chat("¿Qué playas hay en Costa Adeje?")
+
+    print(response)
 
 
 if __name__ == "__main__":
