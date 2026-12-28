@@ -1,7 +1,7 @@
 from enum import Enum
 from pathlib import Path
 
-from tourist_assistant.config import settings
+from tourist_assistant.config.config import settings
 from tourist_assistant.rag.chunker import Chunker
 from tourist_assistant.rag.embeddings import EmbeddingService
 from tourist_assistant.rag.loader import PDFLoader

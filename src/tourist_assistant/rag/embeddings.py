@@ -1,6 +1,6 @@
 from langchain_openai import OpenAIEmbeddings
 
-from tourist_assistant.config import settings
+from tourist_assistant.config.config import settings
 
 
 class EmbeddingService:

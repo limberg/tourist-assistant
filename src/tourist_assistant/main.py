@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from tourist_assistant.assistant.tourist_assistant import TouristAssistant
+from tourist_assistant.config.logging import setup_logging
 from tourist_assistant.llm.client import OpenAIClient
 from tourist_assistant.memory.conversation import Conversation
 from tourist_assistant.rag.pipeline import RAGPipeline
@@ -10,6 +11,7 @@ from tourist_assistant.rag.query_rewriter import QueryRewriter
 
 def main() -> None:
 
+    setup_logging()
     # 1. Inicializamos el RAG
     pipeline = RAGPipeline(pdf_path=Path("data/TENERIFE.pdf"))
 
@@ -44,6 +46,10 @@ def main() -> None:
     print(response)
 
     response = assistant.chat("Y qué playas hay por esa zona")
+
+    print(response)
+
+    response = assistant.chat("¿Qué tiempo hace en Tenerife?")
 
     print(response)
 
