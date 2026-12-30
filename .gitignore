@@ -30,7 +30,12 @@ data/*.pdf
 
 # RAG vector stores
 storage/faiss/
+*.faiss
+*.pkl
+*.index
 
 # Logs
 logs/
 *.log
+
+

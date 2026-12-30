@@ -8,6 +8,7 @@ load_dotenv()
 
 class Settings:
     OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+
     MODEL_NAME: str = "gpt-4.1-mini"
 
     EMBEDDING_MODEL = "text-embedding-3-small"

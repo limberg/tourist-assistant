@@ -49,14 +49,9 @@ def main() -> None:
 
     print(response)
 
-    response = assistant.chat("¿Qué tiempo hace en Tenerife?")
+    response = assistant.chat("¿Qué playa recomiendas allí?")
 
     print(response)
-
-    for i in range(15):
-        response = assistant.chat(f"Pregunta de prueba número {i}")
-
-        print(f"Pregunta {i}: {response}")
 
 
 if __name__ == "__main__":
